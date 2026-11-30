@@ -1,0 +1,55 @@
+@property --nimbo-ambient-warm {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #403739;
+}
+
+@property --nimbo-ambient-mineral {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #35454B;
+}
+
+@property --nimbo-ambient-slate {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #34423B;
+}
+
+:root {
+  /* Regional overrides reuse the approved inks; surfaces and intensity stay constant. */
+  --nimbo-background: #101012;
+  --nimbo-ambient-base: #1C1E1F;
+  --nimbo-ambient-warm: #403739;
+  --nimbo-ambient-mineral: #35454B;
+  --nimbo-ambient-slate: #34423B;
+  --nimbo-panel: #111516;
+  --nimbo-text: #D1CFC0;
+
+  --nimbo-font-sans: 'Bricolage Grotesque', system-ui, sans-serif;
+  --nimbo-font-mono: 'JetBrains Mono', ui-monospace, Consolas, monospace;
+
+  --ambient-gradient-opacity: 0.65;
+  --ambient-grain-opacity: 0.16;
+  --frame-width: 95%;
+  --frame-gutter: max(clamp(0.75rem, 4vw, 1.5rem), calc((100% - var(--frame-width)) / 2));
+  --frame-top-space: 74px;
+  --frame-bottom-space: 24px;
+  --frame-radius: 16px;
+  --frame-border: rgb(255 255 255 / 10%);
+  transition: --nimbo-ambient-warm 500ms ease, --nimbo-ambient-mineral 500ms ease,
+    --nimbo-ambient-slate 500ms ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root { transition: none; }
+}
+
+@theme inline {
+  --color-page: var(--nimbo-background);
+  --color-ambient: var(--nimbo-ambient-base);
+  --color-panel: var(--nimbo-panel);
+  --color-foreground: var(--nimbo-text);
+  --font-sans: var(--nimbo-font-sans);
+  --font-mono: var(--nimbo-font-mono);
+}

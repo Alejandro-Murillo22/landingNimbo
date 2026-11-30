@@ -1,0 +1,34 @@
+.regional-title {
+  display: inline-grid;
+  vertical-align: top;
+  color: var(--nimbo-text);
+}
+
+.regional-title > span { grid-area: 1 / 1; }
+
+.regional-title__ink { display: none; }
+
+@supports ((background-clip: text) or (-webkit-background-clip: text)) {
+  .regional-title__ink {
+    display: block;
+    color: transparent;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    -webkit-background-clip: text;
+    background-repeat: repeat;
+    background-size: 0.8em auto;
+    opacity: 0;
+    pointer-events: none;
+    user-select: none;
+    transition: opacity 500ms ease;
+  }
+  .regional-title__ink[data-active='true'] { opacity: 0.38; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .regional-title__ink { transition: none; }
+}
+
+@media (forced-colors: active) {
+  .regional-title__ink { display: none; }
+}

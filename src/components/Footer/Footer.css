@@ -1,0 +1,124 @@
+.site-footer {
+  min-width: 0;
+  padding: clamp(2.5rem, 5vw, 4rem) 0 1rem;
+  background: var(--nimbo-background);
+  color: var(--nimbo-text);
+  font-family: var(--nimbo-font-sans);
+}
+
+.site-footer p,
+.site-footer ul {
+  margin: 0;
+}
+
+.site-footer ul {
+  padding: 0;
+  list-style: none;
+}
+
+.site-footer__top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 24px 48px;
+}
+
+.site-footer__brand {
+  font-size: 30px;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.04em;
+}
+
+.site-footer .site-footer__credit {
+  margin-top: 12px;
+  font-size: 14px;
+  line-height: 1.5;
+  color: color-mix(in srgb, var(--nimbo-text) 72%, transparent);
+}
+
+.site-footer__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 28px;
+}
+
+.site-footer__links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: inherit;
+  font-size: 15px;
+  line-height: 1.4;
+  text-decoration: none;
+  transition: opacity 180ms ease;
+}
+
+.site-footer__links a:focus-visible,
+.site-footer__language:focus-visible {
+  border-radius: 2px;
+  outline: 2px solid var(--nimbo-text);
+  outline-offset: 4px;
+}
+
+.site-footer__languages {
+  margin-top: 32px;
+  padding-block: 28px;
+  border-top: 1px solid var(--frame-border);
+}
+
+.site-footer__languages ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px 28px;
+}
+
+.site-footer__language {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: color-mix(in srgb, var(--nimbo-text) 72%, transparent);
+  font-family: inherit;
+  font-size: 14px;
+  line-height: 1.5;
+  text-align: start;
+  cursor: pointer;
+  transition: color 180ms ease;
+}
+
+.site-footer__languages [data-current='true'] {
+  color: var(--nimbo-text);
+}
+
+.site-footer__bottom {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px 24px;
+  padding-top: 24px;
+  border-top: 1px solid var(--frame-border);
+  color: color-mix(in srgb, var(--nimbo-text) 72%, transparent);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.site-footer__system {
+  font-family: var(--nimbo-font-mono);
+  font-size: 13px;
+}
+
+@media (hover: hover) {
+  .site-footer__links a:hover {
+    opacity: 0.72;
+  }
+  .site-footer__language:hover { color: var(--nimbo-text); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-footer__links a,
+  .site-footer__language {
+    transition: none;
+  }
+}

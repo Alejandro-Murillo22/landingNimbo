@@ -1,0 +1,76 @@
+@import 'tailwindcss';
+@import './theme.css';
+
+:root {
+  color-scheme: dark;
+  background: var(--nimbo-background);
+  color: var(--nimbo-text);
+  font-family: var(--nimbo-font-sans);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  height: 100%;
+}
+
+body,
+#root {
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+body {
+  overflow-x: clip;
+}
+
+code,
+pre,
+kbd,
+samp {
+  font-family: var(--nimbo-font-mono);
+}
+
+.app-shell {
+  display: grid;
+  grid-template-rows: var(--frame-top-space) auto;
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding: 0 var(--frame-gutter) var(--frame-bottom-space);
+  background: var(--nimbo-background);
+}
+
+.ambient-frame {
+  position: relative;
+  isolation: isolate;
+  min-width: 0;
+  min-height: calc(100vh - var(--frame-top-space) - var(--frame-bottom-space));
+  min-height: calc(100dvh - var(--frame-top-space) - var(--frame-bottom-space));
+  overflow: hidden;
+  border: 1px solid var(--frame-border);
+  border-radius: var(--frame-radius);
+  background: var(--nimbo-ambient-base);
+}
+
+@media (max-height: 360px) {
+  :root {
+    --frame-top-space: 20dvh;
+    --frame-bottom-space: 6dvh;
+  }
+}

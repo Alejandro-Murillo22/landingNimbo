@@ -1,0 +1,200 @@
+.download-trigger {
+  cursor: pointer;
+}
+
+.download-trigger__chevron {
+  flex-shrink: 0;
+  transition: transform 200ms ease;
+}
+
+.download-trigger[aria-expanded='true'] .download-trigger__chevron {
+  transform: rotate(180deg);
+}
+
+.download-menu {
+  position: fixed;
+  z-index: 100;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 14px;
+  border: 1px solid var(--frame-border);
+  border-radius: 8px;
+  background: #1A1C1E;
+  color: var(--nimbo-text);
+  box-shadow: 0 8px 24px rgb(0 0 0 / 18%);
+  font-family: var(--nimbo-font-sans);
+  text-align: left;
+  opacity: 0;
+  transform: translateY(-6px) scale(0.98);
+  transform-origin: top center;
+  transition: opacity 150ms ease, transform 150ms ease;
+}
+
+.download-menu[data-side='above'] {
+  transform-origin: bottom center;
+}
+
+.download-menu[data-open='true'] {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  transition-duration: 200ms;
+  transition-timing-function: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.download-menu[data-open='false'] {
+  pointer-events: none;
+}
+
+.download-menu p {
+  margin: 0;
+}
+
+.download-menu__release {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.download-menu__title {
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.download-menu .download-menu__architecture {
+  margin-top: 4px;
+  font-family: var(--nimbo-font-mono);
+  font-size: 11px;
+  line-height: 1.5;
+  opacity: 0.72;
+}
+
+.download-menu__download {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 6px;
+  min-height: 34px;
+  padding: 6px 10px;
+  border-radius: 5px;
+  background: var(--nimbo-text);
+  color: var(--nimbo-background);
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.download-menu__platforms {
+  margin-top: 14px;
+  padding-top: 6px;
+  border-top: 1px solid var(--frame-border);
+}
+
+.download-menu__platform {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 60px;
+  padding: 8px 4px;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.download-menu__platform > svg {
+  flex-shrink: 0;
+}
+
+.download-menu__platform-copy {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.download-menu__platform-name {
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.download-menu__platform-summary {
+  font-family: var(--nimbo-font-mono);
+  font-size: 12px;
+  line-height: 1.5;
+  opacity: 0.72;
+}
+
+.download-menu__row-chevron {
+  transform: rotate(-90deg);
+  transition: transform 180ms ease;
+}
+
+.download-menu__platform[aria-expanded='true'] .download-menu__row-chevron {
+  transform: rotate(0);
+}
+
+.download-menu .download-menu__explanation {
+  margin: 0 4px 10px;
+  font-size: 13px;
+  line-height: 1.5;
+  opacity: 0.86;
+}
+
+.download-menu .download-menu__note {
+  margin-top: 8px;
+  font-size: 12px;
+  line-height: 1.5;
+  opacity: 0.72;
+}
+
+.download-menu__verification {
+  margin-top: 14px;
+  padding-top: 10px;
+  border-top: 1px solid var(--frame-border);
+}
+
+.download-menu__verification a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 30px;
+  color: inherit;
+  font-family: var(--nimbo-font-mono);
+  font-size: 12px;
+  text-decoration: none;
+  opacity: 0.82;
+}
+
+.download-menu :is(a, button):focus-visible {
+  outline: 2px solid var(--nimbo-text);
+  outline-offset: 2px;
+}
+
+@media (hover: hover) {
+  .download-menu__platform:hover {
+    background: rgb(255 255 255 / 4%);
+  }
+
+  .download-menu__download:hover,
+  .download-menu__verification a:hover {
+    opacity: 0.88;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .download-menu,
+  .download-menu[data-open='true'],
+  .download-trigger__chevron,
+  .download-menu__row-chevron {
+    transition: none;
+  }
+}

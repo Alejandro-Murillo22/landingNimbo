@@ -1,0 +1,217 @@
+.system-gallery {
+  --gallery-slide-width: 76%;
+  --gallery-gap: clamp(12px, 1.5vw, 24px);
+  --gallery-side-scale: 0.91;
+  padding-bottom: clamp(3rem, 6vw, 6rem);
+  color: var(--nimbo-text);
+  font-family: var(--nimbo-font-sans);
+}
+
+.system-gallery__title {
+  margin: 0 0 clamp(1.5rem, 3vw, 3rem);
+  padding-inline: 1rem;
+  font-size: clamp(1.75rem, 3vw, 2.75rem);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.035em;
+  text-align: center;
+}
+
+.system-gallery__viewport {
+  width: 100%;
+  overflow: hidden;
+  touch-action: pan-y pinch-zoom;
+  user-select: none;
+  cursor: grab;
+}
+
+.system-gallery__viewport[data-dragging='true'] {
+  cursor: grabbing;
+}
+
+.system-gallery__track {
+  display: flex;
+  align-items: center;
+  gap: var(--gallery-gap);
+  width: 100%;
+  transform: translateX(calc((100% - var(--gallery-slide-width)) / 2 - var(--gallery-index) * (var(--gallery-slide-width) + var(--gallery-gap)) + var(--gallery-drag-x, 0px)));
+  transition: transform var(--gallery-duration) cubic-bezier(0.25, 0.65, 0.25, 1);
+}
+
+.system-gallery__slide {
+  flex: 0 0 var(--gallery-slide-width);
+  min-width: 0;
+  margin: 0;
+  opacity: 0.78;
+  transform: scale(var(--gallery-side-scale));
+  transition: transform var(--gallery-duration) ease, opacity var(--gallery-duration) ease;
+}
+
+.system-gallery__slide[data-selected='true'] {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.system-gallery__frame {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  border: 1px solid var(--frame-border);
+  border-radius: 8px;
+  background: #141819;
+}
+
+.system-gallery__frame img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  opacity: 0;
+}
+
+.system-gallery__frame img[data-ready='true'] {
+  opacity: 1;
+}
+
+.system-gallery__placeholder {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 8px;
+  padding: 1rem;
+  text-align: center;
+}
+
+.system-gallery__placeholder span:first-child {
+  font-size: clamp(0.875rem, 1vw, 1rem);
+  line-height: 1.4;
+}
+
+.system-gallery__placeholder span:last-child {
+  font-family: var(--nimbo-font-mono);
+  font-size: 0.75rem;
+  line-height: 1.5;
+  opacity: 0.72;
+}
+
+.system-gallery__controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-top: clamp(1rem, 2vw, 1.5rem);
+  padding-inline: 1rem;
+}
+
+.system-gallery__arrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid var(--frame-border);
+  border-radius: 6px;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+
+.system-gallery__arrow:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.system-gallery__indicators {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  min-width: 0;
+}
+
+.system-gallery__indicator {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+
+.system-gallery__indicator::before {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: currentColor;
+  opacity: 0.35;
+  content: '';
+}
+
+.system-gallery__indicator[aria-current='true']::before {
+  opacity: 1;
+}
+
+.system-gallery__status {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 12px 1rem 0;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  text-align: center;
+}
+
+.system-gallery__status span {
+  font-family: var(--nimbo-font-mono);
+  font-size: 0.75rem;
+  opacity: 0.72;
+}
+
+.system-gallery :is(button, [tabindex='0']):focus-visible {
+  outline: 2px solid var(--nimbo-text);
+  outline-offset: 3px;
+}
+
+.system-gallery__viewport:focus-visible {
+  outline-offset: -3px;
+}
+
+.system-gallery__viewport[data-dragging='true'] .system-gallery__track,
+.system-gallery__viewport[data-resetting='true'] .system-gallery__track,
+.system-gallery__viewport[data-resetting='true'] .system-gallery__slide {
+  transition: none;
+}
+
+@media (hover: hover) {
+  .system-gallery__arrow:not(:disabled):hover,
+  .system-gallery__indicator:hover {
+    opacity: 0.8;
+  }
+}
+
+@media (width < 40rem) {
+  .system-gallery {
+    --gallery-slide-width: 86%;
+    --gallery-gap: 6px;
+    --gallery-side-scale: 0.94;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .system-gallery__track,
+  .system-gallery__slide {
+    transition: none;
+  }
+}

@@ -1,0 +1,12 @@
+node_modules/
+dist/
+.npm-cache/
+.qa/
+*.local
+*.tsbuildinfo
+.vite/
+.env
+.env.*
+!.env.example
+*.log
+coverage/
