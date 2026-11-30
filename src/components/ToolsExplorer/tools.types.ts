@@ -13,6 +13,8 @@ export interface DemoMedia {
   poster?: string
   aspectRatio?: number
   showWindowFrame?: boolean
+  /** Verified half-open interval [startFrame, endFrame) in the final edited file. */
+  segment?: { startFrame: number; endFrame: number; fps: number }
 }
 
 export interface ToolDemo {

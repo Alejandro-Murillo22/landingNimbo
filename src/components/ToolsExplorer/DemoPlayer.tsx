@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, type KeyboardEvent } from 'react'
 import { useTranslation } from 'react-i18next'
 import { toolsMessages } from './tools.config'
 import type { DemoMedia } from './tools.types'
+import { createDemoPlayback, type DemoPlayback } from './demo.playback'
 
 interface DemoPlayerProps {
   title: string
@@ -11,20 +12,30 @@ interface DemoPlayerProps {
 
 export function DemoPlayer({ title, media, active }: DemoPlayerProps) {
   if (!media?.mp4 && !media?.webm) return <PendingDemo title={title} />
-  return <MediaPlayer key={`${media.mp4 ?? ''}|${media.webm ?? ''}`} title={title} media={media} active={active} />
+  return <MediaPlayer key={`${media.mp4 ?? ''}|${media.webm ?? ''}|${media.segment?.startFrame ?? 0}|${media.segment?.endFrame ?? ''}`} title={title} media={media} active={active} />
 }
 
 function MediaPlayer({ title, media, active }: DemoPlayerProps & { media: DemoMedia }) {
   const { t } = useTranslation()
   const root = useRef<HTMLDivElement>(null)
   const video = useRef<HTMLVideoElement>(null)
+  const playback = useRef<DemoPlayback | null>(null)
+  const activeRef = useRef(active)
   const failedSources = useRef(new Set<string>())
   const [ready, setReady] = useState(false)
   const [failed, setFailed] = useState(false)
 
   useEffect(() => {
+    activeRef.current = active
+    playback.current?.setActive(active)
+  }, [active])
+
+  useEffect(() => {
     const element = video.current
-    if (!element) return
+    if (!element || failed) return
+    const session = createDemoPlayback(element, media, () => setReady(true), () => setFailed(true))
+    playback.current = session
+    session.setActive(activeRef.current)
     const observer = new IntersectionObserver(([entry]) => {
       if (!entry.isIntersecting || entry.intersectionRatio < 0.15) element.pause()
     }, { threshold: [0, 0.15] })
@@ -36,21 +47,13 @@ function MediaPlayer({ title, media, active }: DemoPlayerProps & { media: DemoMe
     return () => {
       observer.disconnect()
       document.removeEventListener('visibilitychange', pauseWhenHidden)
-      element.pause()
+      session.destroy()
+      playback.current = null
     }
-  }, [])
-
-  useEffect(() => {
-    if (active || !video.current) return
-    video.current.pause()
-    if (video.current.readyState >= 1) video.current.currentTime = 0
-  }, [active])
+  }, [failed, media])
 
   function restart() {
-    const element = video.current
-    if (!element || element.readyState < 1) return
-    element.pause()
-    element.currentTime = 0
+    playback.current?.restart()
   }
 
   function sourceFailed(source: string) {
@@ -91,7 +94,7 @@ function MediaPlayer({ title, media, active }: DemoPlayerProps & { media: DemoMe
     else if (key === 'home') { event.preventDefault(); restart() }
     else if ((key === 'arrowleft' || key === 'arrowright') && Number.isFinite(element.duration)) {
       event.preventDefault()
-      element.currentTime = Math.max(0, Math.min(element.duration, element.currentTime + (key === 'arrowleft' ? -5 : 5)))
+      playback.current?.seekBy(key === 'arrowleft' ? -5 : 5)
     }
   }
 
@@ -110,7 +113,6 @@ function MediaPlayer({ title, media, active }: DemoPlayerProps & { media: DemoMe
         preload={active ? 'metadata' : 'none'}
         poster={media.poster}
         style={{ aspectRatio: media.aspectRatio ?? 16 / 9 }}
-        onLoadedMetadata={() => setReady(true)}
         onKeyDown={handleKeyboard}
         onPlay={(event) => { if (!active) event.currentTarget.pause() }}
         onError={(event) => { event.currentTarget.pause(); setFailed(true) }}

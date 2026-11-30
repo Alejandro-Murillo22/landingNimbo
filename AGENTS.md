@@ -146,6 +146,14 @@ Landing oficial de Nimbo, distribución Linux orientada a seguridad informática
 - No modificar otras secciones, temas globales ni internacionalización; sin selector de skins, dependencias nuevas, imágenes, capturas, previsualizaciones ni commits.
 - Verificar las ocho variantes, anclajes, giros, continuidad regional, limpieza y rendimiento mediante pruebas técnicas, TypeScript y producción. Resumen de máximo 100 palabras y detenerse.
 
+## Integración audiovisual final
+
+- Integrar exclusivamente los diez MP4 finales de videosFinal mediante copia, sin modificar, mover, eliminar, recomprimir ni recodificar originales. Centralizar rutas y segmentos en media.config.ts y conservar una sola copia por archivo compartido.
+- Mantener las dieciséis funcionalidades: quince con grabaciones reales y Reportes pendiente. Límites temporales contrastados con observaciones editoriales, presupuestos de fotogramas finales y SHA-256 de los informes QC externos; no estimar timestamps.
+- Conservar diseño, fuentes, colores, internacionalización, araña y skins. Sin nuevos zooms CSS, dependencias ni commits. Controles nativos, contain 16:9, carga metadata únicamente del seleccionado, pausa y liberación del anterior; cambiar idioma conserva el video y su tiempo.
+- Los controles nativos muestran el tiempo del archivo completo; búsquedas, reinicio y reproducción se delimitan al segmento. Sin autoplay o avance automático entre funcionalidades. Respetar movimiento reducido y ocultación del documento.
+- Verificar archivos/rutas/hashes, segmentos, reproducción y limpieza, TypeScript y producción. Pruebas de navegador sin interfaz gráfica ni capturas cuando sea posible; no atribuirles revisión visual continua o fluidez garantizada a 60 FPS. Resumen máximo de 150 palabras y detenerse.
+
 ## Comandos
 
 - Inicio: `npm run dev`.
