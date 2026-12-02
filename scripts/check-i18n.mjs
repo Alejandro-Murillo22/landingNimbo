@@ -87,7 +87,8 @@ for (const region of locales) {
   assert.ok(markup.includes(`lang="${region.code}" data-current="true" aria-pressed="true"`))
   assert.ok(!markup.includes('hero__description'))
   assert.ok(markup.includes(i18n.t(tools[0].description)))
-  assert.equal((markup.match(/<video\b/g) ?? []).length, 0)
+  // One player per tool, each with its own complete recording.
+  assert.equal((markup.match(/<video\b/g) ?? []).length, tools.length)
   assert.equal((markup.match(/<source\b/g) ?? []).length, 0)
   assert.ok(markup.includes(i18n.t(securityMessages.title)))
   assert.ok(markup.includes(i18n.t(integratedMessages.title)))

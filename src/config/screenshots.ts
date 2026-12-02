@@ -5,6 +5,8 @@ export const screenshots = {
   desktop: { src: '/media/screenshots/02-escritorio.png', width: 1896, height: 1007 },
   evidence: { src: '/media/screenshots/03-evidencia-alterada-detectada.png', width: 1896, height: 1007 },
   ports: { src: '/media/screenshots/04-nmap-cero-puertos-abiertos.png', width: 1896, height: 1007 },
+  files: { src: '/media/screenshots/11-gestor-archivos-caso.png', width: 1280, height: 720 },
+  caseEvidence: { src: '/media/screenshots/12-gestor-archivos-evidencia.png', width: 1280, height: 720 },
   tor: { src: '/media/screenshots/05-tor-browser-conectado.png', width: 1896, height: 1007 },
   leak: { src: '/media/screenshots/06-fuga-bloqueada.png', width: 1896, height: 1007 },
   wireshark: { src: '/media/screenshots/07-wireshark-capturando.png', width: 1896, height: 1007 },

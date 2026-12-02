@@ -2,9 +2,12 @@
 
 ## Configuración vigente: una grabación completa por herramienta
 
-Los diez MP4 descritos más abajo se conservan como recursos históricos, sin fuentes activas en la landing. Las grabaciones completas de Audit y Net siguen pendientes. No se usan los clips anteriores para simularlas.
+Los diez MP4 descritos más abajo se conservan como recursos históricos, sin fuentes activas en la landing.
 
-Al recibir los archivos reales, copiar a `public/media/tools/audit/full.mp4` y `public/media/tools/net/full.mp4`. En cada entrada de `src/components/ToolsExplorer/tools.config.ts`, añadir `media: { mp4: '/media/tools/audit/full.mp4', aspectRatio: 16 / 9 }` o la ruta equivalente de Net. `poster` es opcional y debe apuntar solo a una imagen real disponible.
+Las grabaciones completas están en `public/media/tools/audit/full.mp4` (1:38) y `public/media/tools/net/full.mp4` (1:05), conectadas en `src/components/ToolsExplorer/tools.config.ts`. Se grabaron sobre instalaciones reales de Nimbo en QEMU (2-dic-2026), sin quitar fotogramas: 1920×1080, 30 FPS, H.264, sin audio y con `moov` antes de `mdat`. Se copiaron sin recodificar.
+
+- Audit: `init` (estructura y `metadata.json`), `capture` de dos archivos (`index.json`), `verify`, `report --pdf` con el informe abierto, y `verify` tras modificar una evidencia y borrar otra (MODIFICADO y AUSENTE). Terminal a pantalla completa, velocidad ×1,25. El PDF usa pandoc y LaTeX, instalados aparte: la ISO no los incluye.
+- Net: zoom a la terminal activa, velocidad ×1,5. `poster` es opcional y debe apuntar solo a una imagen real disponible.
 
 El reproductor mantiene una instancia por herramienta para conservar tiempos independientes. Cambiar herramienta pausa la anterior sin reiniciarla. No hay autoplay, etapas, segmentos, observadores de visibilidad ni pausa al desplazar la página. Los controles visibles son exclusivamente reproducción/pausa y una barra de progreso; el video también responde a clic, Espacio/K y flechas. Las fuentes usan preload metadata solo para la herramienta activa y none para la inactiva; no se descargan mediante fetch ni se convierten a blobs.
 

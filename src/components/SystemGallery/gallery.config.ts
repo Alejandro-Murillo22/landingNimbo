@@ -14,6 +14,8 @@ export interface GalleryItem {
 export const galleryItems: readonly GalleryItem[] = [
   { id: 'desktop', title: 'Escritorio', alt: 'Escritorio de Nimbo', ...screenshots.desktop },
   { id: 'terminal', title: 'Terminal', alt: 'Terminal de Nimbo', ...screenshots.evidence },
+  { id: 'files', title: 'Archivos', alt: 'Gestor de archivos de Nimbo con un caso de auditoría', ...screenshots.files },
+  { id: 'evidence-folder', title: 'Evidencias', alt: 'Carpeta de evidencias de un caso en el gestor de archivos', ...screenshots.caseEvidence },
   { id: 'browser', title: 'Navegador', alt: 'Navegador en Nimbo', ...screenshots.tor },
 ]
 
