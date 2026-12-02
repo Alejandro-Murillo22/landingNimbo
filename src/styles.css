@@ -27,6 +27,11 @@ body,
 
 html {
   height: 100%;
+  scroll-padding-top: calc(var(--navigation-height) + 16px);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
 }
 
 body,
@@ -47,12 +52,10 @@ samp {
 }
 
 .app-shell {
-  display: grid;
-  grid-template-rows: var(--frame-top-space) auto;
   width: 100%;
   min-height: 100vh;
   min-height: 100dvh;
-  padding: 0 var(--frame-gutter) var(--frame-bottom-space);
+  padding: var(--frame-top-space) var(--frame-gutter) var(--frame-bottom-space);
   background: var(--nimbo-background);
 }
 
@@ -70,7 +73,7 @@ samp {
 
 @media (max-height: 360px) {
   :root {
-    --frame-top-space: 20dvh;
+    --navigation-height: 60px;
     --frame-bottom-space: 6dvh;
   }
 }

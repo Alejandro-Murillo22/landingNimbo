@@ -1,5 +1,15 @@
 # Grabaciones finales
 
+## Configuración vigente: una grabación completa por herramienta
+
+Los diez MP4 descritos más abajo se conservan como recursos históricos, sin fuentes activas en la landing. Las grabaciones completas de Audit y Net siguen pendientes. No se usan los clips anteriores para simularlas.
+
+Al recibir los archivos reales, copiar a `public/media/tools/audit/full.mp4` y `public/media/tools/net/full.mp4`. En cada entrada de `src/components/ToolsExplorer/tools.config.ts`, añadir `media: { mp4: '/media/tools/audit/full.mp4', aspectRatio: 16 / 9 }` o la ruta equivalente de Net. `poster` es opcional y debe apuntar solo a una imagen real disponible.
+
+El reproductor mantiene una instancia por herramienta para conservar tiempos independientes. Cambiar herramienta pausa la anterior sin reiniciarla. No hay autoplay, etapas, segmentos, observadores de visibilidad ni pausa al desplazar la página. Los controles visibles son exclusivamente reproducción/pausa y una barra de progreso; el video también responde a clic, Espacio/K y flechas. Las fuentes usan preload metadata solo para la herramienta activa y none para la inactiva; no se descargan mediante fetch ni se convierten a blobs.
+
+## Registro histórico de archivos y segmentos
+
 Diez MP4 originales copiados sin recodificación. `manifest.json` registra nombre de origen, ruta local, tamaño, SHA-256 y metadatos contrastados con ffprobe y los informes QC finales de la producción audiovisual. Los originales de `videosFinal` permanecen intactos. Cada archivo compartido tiene una sola copia.
 
 Los segmentos usan fotogramas del archivo final, a 60 FPS, con intervalos `[inicio, fin)`. Se obtuvieron de `analysis/phase5/<video>/render-plan.json` (`timeline.spans`), contrastados con `config/phase5/<video>.timeline.json` y las observaciones editoriales reales de `analysis/phase4/<video>/editorial.md` del proyecto audiovisual.

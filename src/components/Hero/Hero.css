@@ -1,5 +1,9 @@
 .hero {
-  padding: clamp(4.5rem, 8.5vw, 10rem) clamp(1rem, 4vw, 4rem);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: calc(100svh - var(--frame-top-space));
+  padding: var(--section-space) clamp(1rem, 4vw, 4rem);
   color: var(--nimbo-text);
   font-family: var(--nimbo-font-sans);
   text-align: center;
@@ -7,18 +11,11 @@
 
 .hero__title {
   margin: 0;
+  color: #FFFFFF;
   font-size: clamp(4.5rem, 12vw, 11.25rem);
   font-weight: 600;
   line-height: 0.95;
   letter-spacing: -0.05em;
-}
-
-.hero__description {
-  margin: clamp(1.25rem, 2vw, 2rem) 0 0;
-  font-size: clamp(1.125rem, 1rem + 0.6vw, 1.75rem);
-  font-weight: 400;
-  line-height: 1.4;
-  text-wrap: balance;
 }
 
 .hero__actions {
@@ -66,16 +63,6 @@
 .hero__action:focus-visible {
   outline: 2px solid var(--nimbo-text);
   outline-offset: 4px;
-}
-
-.hero__technical {
-  margin: 1.25rem 0 0;
-  color: var(--nimbo-text);
-  font-family: var(--nimbo-font-mono);
-  font-size: 0.75rem;
-  font-weight: 400;
-  line-height: 1.6;
-  opacity: 0.72;
 }
 
 @media (hover: hover) {

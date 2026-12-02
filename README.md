@@ -1,5 +1,17 @@
 # Nimbo — Internacionalización e identidad regional
 
+## Integración actual de capturas y demostraciones
+
+Corrección vigente: el navbar enlaza las secciones reales sin recargar; GitHub utiliza el SVG local de Octicons con su licencia MIT. El carrusel no tiene controles de video: mantiene un intervalo único de 4500 ms, incluso con hover/foco o cambios de idioma, y transiciones de 650 ms. Las capturas se muestran en un portátil con base SVG, teclado y panel táctil. Seguridad usa una transición por fases de 620 ms para separar las imágenes antes de cambiar su profundidad; ambas conservan fuente, dimensiones y nodos. Las decisiones anteriores descritas a continuación se mantienen como historial.
+
+El navbar fijo ocupa todo el ancho con una superficie opaca del tono exterior, para separar sus enlaces del contenido. El inicio conserva el logotipo blanco y los botones, sin subtítulo. La galería presenta tres capturas reales en un portátil CSS frontal, precargadas y con avance circular cada 4500 ms; se puede pausar y navegar manualmente. Se suspende el avance al interactuar, ocultar la pestaña o solicitar movimiento reducido.
+
+Herramientas propias muestra Audit y Net, una breve introducción y un reproductor de ancho completo. Las grabaciones completas aún no están configuradas. Herramientas integradas y Seguridad y funcionalidades se añaden después, con ocho bloques editoriales, capturas alternadas y ampliación por doble clic o Enter. Las parejas intercambian posición con un clic (Espacio con teclado). Escape cierra la ampliación y devuelve el foco.
+
+Recursos reales: public/media/screenshots/. Procedencias de marca: public/media/brands/SOURCES.md. Si faltan logotipos, ejecutar en PowerShell `powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\scripts\download-brand-assets.ps1`. No se solicitan fuentes, traducciones, imágenes ni logos externos al utilizar la página.
+
+Para incorporar videos, consultar public/media/tools/README.md. Para agregar herramientas de terceros, ampliar integrated.config.ts. Los ocho idiomas se mantienen; landing.messages.ts contiene las nuevas traducciones. Las secciones inferiores de este documento conservan el historial de decisiones anteriores.
+
 Fundación de la landing oficial de Nimbo, distribución Linux orientada a seguridad informática desarrollada por LockNet. Reutiliza React, TypeScript, Vite, Tailwind CSS y AmbientBackground del proyecto inicial.
 
 La página conserva las cinco fases aprobadas e incorpora el explorador Herramientas. inmediatamente después de la pasarela. Explorar enlaza ahora funcionalmente con esa sección, sin cambiar su apariencia.
@@ -23,7 +35,7 @@ Abrir la dirección local indicada por Vite.
 
 ## Header y navegación
 
-`src/components/Header/Header.tsx` y su CSS implementan un header reutilizable que ocupa los 74 px superiores reservados en escritorio. Comparte el ancho y la alineación del marco, utiliza Flexbox y se desplaza con la página, sin fixed ni sticky. El logo textual es `nimbo.`, Bricolage Grotesque 600 de 32 px, ajustado a 30 px en teléfonos estrechos.
+`src/components/Header/Header.tsx` y su CSS implementan navegación fija, alineada con el marco existente y sin fondo, bordes, sombras ni blur. `useNavigationContrast` elige los tonos existentes según el contraste con las superficies inferiores; los controles mantienen foco visible y respetan movimiento reducido. La descarga sigue utilizando su panel independiente y el menú móvil conserva únicamente sus enlaces, sin tarjeta.
 
 `src/config/navigation.ts` centraliza las direcciones y los textos con claves estables para su futura internacionalización:
 
@@ -192,23 +204,21 @@ No se incorporaron dependencias nuevas: se utilizan React, TypeScript, CSS y las
 
 `src/theme.css` centraliza la paleta oficial, tipografías, intensidad del degradado, opacidad del grano y medidas del marco. Los temas regionales cambian únicamente los tres matices ambientales mediante mezclas de la paleta aprobada.
 
+`--navigation-height` reserva espacio para el navbar y `--section-space` comparte la separación vertical. El inicio ocupa al menos el primer viewport visible menos la reserva superior; galería y herramientas tienen un mínimo de 100svh. Las secciones crecen con su contenido, sin scroll snapping ni nuevos separadores, y los destinos internos respetan la altura del navbar.
+
 ## Idiomas e identidad regional
 
 El footer selecciona es-CO, en-US, pt-BR, fr-FR, de-DE, it-IT, ja-JP o ko-KR sin recarga. i18next es la única fuente de estado; `useRegion` deriva la región. La preferencia se guarda en `nimbo.locale.v1`; valores inválidos o almacenamiento bloqueado utilizan es-CO. También se actualizan el idioma del documento y sus metadatos.
 
-`src/config/locales.ts` reúne nombres nativos, paletas ambientales, motivos vectoriales del título y claves culturales disponibles para accesorios futuros. No implementa la araña. Las superficies, intensidad, textura y dimensiones permanecen constantes. Ambiente y título transicionan durante 500 ms, sin movimiento cuando el usuario lo solicita.
+`src/config/locales.ts` reúne nombres nativos y paletas ambientales. Los matices del fondo conservan su transición de 500 ms; el título nimbo. se muestra en blanco sólido, sin motivos ni capas gráficas, con sus proporciones originales. La línea técnica de versión del hero se ha retirado.
 
 `src/i18n/messages.ts` registra traducciones locales completas en columnas (español, inglés, portugués, francés, alemán, italiano, japonés y coreano). Las cadenas españolas de las configuraciones existentes son claves estables; cada nueva cadena necesita sus siete traducciones. Marcas y datos técnicos invariantes se declaran por separado. No se solicitan traducciones ni fuentes a servicios externos. Los alfabetos no cubiertos por las fuentes configuradas utilizan las fuentes del sistema.
 
 `npm run check:i18n` comprueba cobertura, interpolación, persistencia, metadatos y conexiones del selector/título sin abrir un navegador ni crear previsualizaciones (Node.js 22.15 o posterior). La revisión visual y lingüística final corresponde al propietario.
 
-## Mascota digital
+## Simplificación vigente
 
-`src/components/Spider/` separa anatomía/configuración, articulación, comportamiento, renderizado y ciclo de vida. La araña recorre coordenadas globales con ocho apoyos articulados; el portal Canvas ocupa solo el viewport, no bloquea controles y no participa en el layout. Los nueve tipos de datos son marcadores decorativos ficticios; solo aparece el que se aproxima a recoger, sin consultas externas ni acceso a datos personales.
-
-El control junto al copyright activa o detiene la mascota y guarda la preferencia en `nimbo.spider-motion.v1`. Movimiento reducido la desactiva; ocultar la pestaña pausa el reloj. El idioma se obtiene del estado regional existente, sin reiniciar el recorrido. No existen accesorios culturales. Tamaño, velocidad, articulaciones, paleta y pausas se ajustan en `spider.config.ts`.
-
-`npm run check:spider` comprueba simulaciones numéricas y ciclo de vida con adaptadores de plataforma, sin navegador ni imágenes. No sustituye la revisión visual de anatomía, marcha y convivencia con el contenido que realizará el propietario.
+La araña, sus skins, animaciones, control y pruebas específicas se han eliminado. El explorador muestra exclusivamente Audit y Net con sus siete pasos, conservando selector, navegación, reproductor, grabaciones y segmentos verificados; Reportes continúa pendiente. Los diez MP4 originales permanecen intactos aunque cinco ya no tengan una herramienta visible asociada. Las descripciones históricas de las fases siguientes documentan el desarrollo anterior.
 
 | Token | Valor |
 | --- | --- |

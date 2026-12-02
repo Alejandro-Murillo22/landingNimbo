@@ -1,0 +1,100 @@
+[
+  {
+    "name": "01-bienvenida.png",
+    "width": 1896,
+    "height": 1007,
+    "bytes": 649099,
+    "sha256": "f76271d857674291a4096dd2128e91fc6cca1b1fb7e6f1856dc3951d19e29d66"
+  },
+  {
+    "name": "02-escritorio.png",
+    "width": 1896,
+    "height": 1007,
+    "bytes": 791626,
+    "sha256": "d10f0e9a3eff244262cb94c9b5241e9606a201e6df359b38f5210ccfb8f0646d"
+  },
+  {
+    "name": "03-evidencia-alterada-detectada.png",
+    "width": 1896,
+    "height": 1007,
+    "bytes": 506453,
+    "sha256": "feee84f6ee2e30ed34bcdbed25b1db2b5ba5668575d4f558b126ddee6ed25d95"
+  },
+  {
+    "name": "04-nmap-cero-puertos-abiertos.png",
+    "width": 1896,
+    "height": 1007,
+    "bytes": 448768,
+    "sha256": "24d50c59f480ad72ef13848f32c1d963ea6d630623acc3be3c3417ee2ae2d161"
+  },
+  {
+    "name": "05-tor-browser-conectado.png",
+    "width": 1896,
+    "height": 1007,
+    "bytes": 90720,
+    "sha256": "84a2921cd152ddeeca1356c83f4313f28f12cb8e534f3439f4096a68bf939682"
+  },
+  {
+    "name": "06-fuga-bloqueada.png",
+    "width": 1896,
+    "height": 1007,
+    "bytes": 102622,
+    "sha256": "1288b8e0f769441ea03aa5a99dfaa28e700f9caf67d8f32c85f3eac383011568"
+  },
+  {
+    "name": "07-wireshark-capturando.png",
+    "width": 1896,
+    "height": 1007,
+    "bytes": 249170,
+    "sha256": "419e426e53c21707364a61666bb26b9a9736117b01d1ad2fa6f99a646e9f3aac"
+  },
+  {
+    "name": "manual-01-disco-cifrado.png",
+    "width": 792,
+    "height": 642,
+    "bytes": 40935,
+    "sha256": "a88da3f6ca0f339440fa9bc75dfe958fe014276ca8aec653562b37259717d7b5"
+  },
+  {
+    "name": "manual-02-sin-conexion.png",
+    "width": 792,
+    "height": 642,
+    "bytes": 47355,
+    "sha256": "9f2a0b1769f8cac28954645c81d08289c0a1c8312ba97e059ca15e24a75a6b20"
+  },
+  {
+    "name": "manual-03-navegar-seguro.png",
+    "width": 792,
+    "height": 642,
+    "bytes": 66440,
+    "sha256": "d94c34e1ea61c30fde82b7ec2dc16b7a1eca95aeaef9434e9ab176c2b5266599"
+  },
+  {
+    "name": "manual-04-pruebas-intocables.png",
+    "width": 792,
+    "height": 642,
+    "bytes": 56561,
+    "sha256": "6b7abec1511d1250de08e5989ca19ac91bf998a67b1de94992e135e6672aa3f1"
+  },
+  {
+    "name": "manual-05-red-privada.png",
+    "width": 792,
+    "height": 642,
+    "bytes": 45623,
+    "sha256": "b989fea66d157899cc470385e6ca2fc927cb3475043c08c2f90001cbd7052803"
+  },
+  {
+    "name": "manual-06-actualizar-sin-internet.png",
+    "width": 792,
+    "height": 642,
+    "bytes": 50652,
+    "sha256": "689e6549719ba73d2756fd0ed88496085b643074ab065e5e2ab7252d082de491"
+  },
+  {
+    "name": "manual-07-todo-listo.png",
+    "width": 792,
+    "height": 642,
+    "bytes": 40732,
+    "sha256": "902fbfef06cda3f695cc99baf6fbe219ec7ca9b2891d6df557a2e242d2a1e552"
+  }
+]

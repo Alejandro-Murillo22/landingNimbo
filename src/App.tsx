@@ -6,6 +6,8 @@ import { SystemGallery } from './components/SystemGallery/SystemGallery'
 import { ToolsExplorer } from './components/ToolsExplorer/ToolsExplorer'
 import { TOOLS_SECTION_ID } from './components/ToolsExplorer/tools.config'
 import { Footer } from './components/Footer/Footer'
+import { IntegratedTools } from './components/IntegratedTools/IntegratedTools'
+import { SecurityFeatures } from './components/SecurityFeatures/SecurityFeatures'
 
 export default function App() {
   function exploreTools() {
@@ -27,6 +29,8 @@ export default function App() {
           <Hero onExplore={exploreTools} />
           <SystemGallery />
           <ToolsExplorer />
+          <IntegratedTools />
+          <SecurityFeatures />
         </main>
         <Footer />
       </div>

@@ -1,6 +1,6 @@
 .site-footer {
   min-width: 0;
-  padding: clamp(2.5rem, 5vw, 4rem) 0 1rem;
+  padding: var(--section-space) 0 clamp(2rem, 4vw, 4rem);
   background: var(--nimbo-background);
   color: var(--nimbo-text);
   font-family: var(--nimbo-font-sans);

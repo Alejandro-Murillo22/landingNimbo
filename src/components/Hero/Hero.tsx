@@ -1,8 +1,8 @@
 import { useId } from 'react'
 import { useTranslation } from 'react-i18next'
 import { heroMessages } from '../../config/hero'
+import { sectionIds } from '../../config/navigation'
 import { DownloadMenu } from '../DownloadMenu/DownloadMenu'
-import { RegionalTitle } from './RegionalTitle'
 import './Hero.css'
 
 interface HeroProps {
@@ -15,9 +15,8 @@ export function Hero({ onExplore }: HeroProps) {
   const titleId = useId()
 
   return (
-    <section className="hero" aria-labelledby={titleId}>
-      <h1 className="hero__title" id={titleId}><RegionalTitle>{heroMessages.title}</RegionalTitle></h1>
-      <p className="hero__description">{t(heroMessages.description)}</p>
+    <section className="hero" id={sectionIds.home} tabIndex={-1} aria-labelledby={titleId}>
+      <h1 className="hero__title" id={titleId}>{heroMessages.title}</h1>
 
       <div className="hero__actions">
         <DownloadMenu className="hero__action hero__action--primary" label={t(heroMessages.download)} align="center" />
@@ -30,8 +29,6 @@ export function Hero({ onExplore }: HeroProps) {
           {t(heroMessages.explore)}
         </button>
       </div>
-
-      <p className="hero__technical">{t(heroMessages.technicalInformation)}</p>
     </section>
   )
 }

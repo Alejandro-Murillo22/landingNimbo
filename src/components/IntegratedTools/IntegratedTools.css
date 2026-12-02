@@ -1,0 +1,8 @@
+.integrated-tools { padding: var(--section-space) clamp(1rem, 4vw, 4rem); color: var(--nimbo-text); text-align: center; }
+.integrated-tools h2 { margin: 0; font-size: clamp(2rem, 3vw, 2.75rem); font-weight: 600; line-height: 1.15; letter-spacing: -0.035em; }
+.integrated-tools > p { max-width: 65ch; margin: 24px auto 0; font-size: clamp(1rem, 1.2vw, 1.125rem); line-height: 1.6; text-wrap: balance; color: color-mix(in srgb, var(--nimbo-text) 78%, transparent); }
+.integrated-tools__list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1.5rem, 6vw, 6rem); max-width: 70rem; margin: clamp(2.5rem, 5vw, 4rem) auto 0; padding: 0; list-style: none; }
+.integrated-tools__list li { display: grid; grid-template-rows: auto auto; justify-items: center; align-items: center; gap: 20px; min-width: 0; }
+.integrated-tools__list img { width: clamp(64px, 10vw, 144px); height: clamp(64px, 10vw, 144px); object-fit: contain; opacity: 0; }
+.integrated-tools__list h3 { margin: 0; font-size: clamp(0.875rem, 1.6vw, 1.375rem); font-weight: 500; }
+@media (width < 30rem) { .integrated-tools__list { gap: 12px; } .integrated-tools__list h3 { text-wrap: balance; } }

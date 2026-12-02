@@ -1,3 +1,5 @@
+import { screenshots } from '../../config/screenshots'
+
 export interface GalleryItem {
   id: string
   title: string
@@ -10,10 +12,9 @@ export interface GalleryItem {
 
 // Add a local src only when the actual Nimbo capture is available.
 export const galleryItems: readonly GalleryItem[] = [
-  { id: 'desktop', title: 'Escritorio', alt: 'Escritorio de Nimbo', aspectRatio: 16 / 9 },
-  { id: 'terminal', title: 'Terminal', alt: 'Terminal de Nimbo', aspectRatio: 16 / 9 },
-  { id: 'browser', title: 'Navegador', alt: 'Navegador en Nimbo', aspectRatio: 16 / 9 },
-  { id: 'file-manager', title: 'Gestor de archivos', alt: 'Gestor de archivos de Nimbo', aspectRatio: 16 / 9 },
+  { id: 'desktop', title: 'Escritorio', alt: 'Escritorio de Nimbo', ...screenshots.desktop },
+  { id: 'terminal', title: 'Terminal', alt: 'Terminal de Nimbo', ...screenshots.evidence },
+  { id: 'browser', title: 'Navegador', alt: 'Navegador en Nimbo', ...screenshots.tor },
 ]
 
 export const galleryMessages = {
@@ -26,4 +27,6 @@ export const galleryMessages = {
   slide: 'captura',
   select: 'Mostrar {{title}}',
   position: '{{title}}, {{position}} de {{total}}',
+  pause: 'Pausar carrusel',
+  play: 'Reanudar carrusel',
 } as const

@@ -33,10 +33,12 @@
   --ambient-grain-opacity: 0.16;
   --frame-width: 95%;
   --frame-gutter: max(clamp(0.75rem, 4vw, 1.5rem), calc((100% - var(--frame-width)) / 2));
-  --frame-top-space: 74px;
+  --navigation-height: 74px;
+  --frame-top-space: var(--navigation-height);
   --frame-bottom-space: 24px;
   --frame-radius: 16px;
   --frame-border: rgb(255 255 255 / 10%);
+  --section-space: clamp(4rem, 8svh, 8rem);
   transition: --nimbo-ambient-warm 500ms ease, --nimbo-ambient-mineral 500ms ease,
     --nimbo-ambient-slate 500ms ease;
 }

@@ -1,7 +1,6 @@
 import { useTranslation } from 'react-i18next'
 import { locales } from '../../config/locales'
 import { useRegion } from '../../i18n/useRegion'
-import { Spider } from '../Spider/Spider'
 import { footerLinks, footerMessages } from './footer.config'
 import './Footer.css'
 
@@ -37,7 +36,7 @@ export function Footer() {
       </div>
 
       <div className="site-footer__bottom">
-        <p>{t(footerMessages.copyright)}<Spider /></p>
+        <p>{t(footerMessages.copyright)}</p>
         <p className="site-footer__system">{t(footerMessages.system)}</p>
       </div>
     </footer>

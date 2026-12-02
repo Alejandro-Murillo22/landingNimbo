@@ -2,8 +2,10 @@ import { useEffect, useId, useLayoutEffect, useRef, useState, type CSSProperties
 import { useTranslation } from 'react-i18next'
 import { galleryItems, galleryMessages, type GalleryItem } from './gallery.config'
 import './SystemGallery.css'
+import { LaptopFrame } from './LaptopFrame'
+import { sectionIds } from '../../config/navigation'
 
-const transitionMs = 500
+const transitionMs = 650
 const wrap = (index: number, count: number) => ((index % count) + count) % count
 
 export function SystemGallery({ items = galleryItems }: { items?: readonly GalleryItem[] }) {
@@ -12,7 +14,8 @@ export function SystemGallery({ items = galleryItems }: { items?: readonly Galle
   if (items.length === 0) return null
 
   return (
-    <section className="system-gallery" aria-labelledby={titleId} aria-roledescription={t(galleryMessages.carousel)}>
+    <section className="system-gallery" id={sectionIds.gallery} tabIndex={-1} aria-labelledby={titleId} aria-roledescription={t(galleryMessages.carousel)}>
+      {items.map((item) => item.src && <link key={item.id} rel="preload" as="image" href={item.src} />)}
       <h2 className="system-gallery__title" id={titleId}>{t(galleryMessages.title)}</h2>
       <GalleryCarousel key={items.map((item) => item.id).join('|')} items={items} />
     </section>
@@ -44,6 +47,17 @@ function GalleryCarousel({ items }: { items: readonly GalleryItem[] }) {
   const track = useRef<HTMLDivElement>(null)
   const selected = wrap(index, count)
   const viewportId = useId()
+  const advance = useRef<() => void>(() => {})
+
+  // Commit the latest callback without recreating the interval on selection,
+  // locale changes, hover, focus, scrolling, or ordinary React renders.
+  useLayoutEffect(() => { advance.current = () => moveBy(1) })
+
+  useEffect(() => {
+    if (count < 2) return
+    const autoplay = window.setInterval(() => { if (!document.hidden) advance.current() }, 4500)
+    return () => window.clearInterval(autoplay)
+  }, [count])
 
   function finishNavigation() {
     if (timer.current !== null) window.clearTimeout(timer.current)
@@ -138,7 +152,7 @@ function GalleryCarousel({ items }: { items: readonly GalleryItem[] }) {
   const settings = { '--gallery-index': index, '--gallery-duration': `${transitionMs}ms` } as CSSProperties
 
   return (
-    <>
+    <div className="system-gallery__carousel">
       <div
         className="system-gallery__viewport"
         id={viewportId}
@@ -190,10 +204,10 @@ function GalleryCarousel({ items }: { items: readonly GalleryItem[] }) {
           <GalleryArrow />
         </button>
       </div>
-      <p className="system-gallery__status" aria-live="polite" aria-atomic="true">
-        {t(items[selected].title)}<span>{selected + 1} / {count}</span>
+      <p className="system-gallery__status" aria-live="off">
+        {t(items[selected].title)}
       </p>
-    </>
+    </div>
   )
 }
 
@@ -203,18 +217,18 @@ function GalleryFrame({ item, active, position, total }: { item: GalleryItem; ac
   const [failedSource, setFailedSource] = useState<string | null>(null)
   const ready = !!item.src && loaded?.src === item.src
   const configuredRatio = item.width && item.height ? item.width / item.height : item.aspectRatio
-  const aspectRatio = ready ? configuredRatio ?? loaded?.ratio ?? 16 / 9 : 16 / 9
+  const aspectRatio = configuredRatio ?? loaded?.ratio ?? 16 / 9
 
   return (
     <figure className="system-gallery__slide" data-selected={active} aria-hidden={!active || undefined} inert={!active} role="group" aria-roledescription={t(galleryMessages.slide)} aria-label={t(galleryMessages.position, { title: t(item.title), position, total })}>
-      <div className="system-gallery__frame" style={{ aspectRatio }}>
+      <LaptopFrame><div className="system-gallery__frame" style={{ aspectRatio }}>
         {item.src && item.src !== failedSource && (
-          <img src={item.src} alt={t(item.alt)} width={item.width} height={item.height} loading={active ? 'eager' : 'lazy'} decoding="async" draggable={false} data-ready={ready} aria-hidden={!ready || undefined}
+          <img src={item.src} alt={t(item.alt)} width={item.width} height={item.height} loading="eager" decoding="async" draggable={false} data-ready={ready} aria-hidden={!ready || undefined}
             onLoad={(event) => setLoaded({ src: item.src!, ratio: event.currentTarget.naturalWidth / event.currentTarget.naturalHeight })}
             onError={() => setFailedSource(item.src ?? null)} />
         )}
-        {!ready && <div className="system-gallery__placeholder"><span>{t(item.title)}</span><span>{t(galleryMessages.pending)}</span></div>}
-      </div>
+        {!ready && (!item.src || failedSource === item.src) && <div className="system-gallery__placeholder"><span>{t(item.title)}</span><span>{t(galleryMessages.pending)}</span></div>}
+      </div></LaptopFrame>
     </figure>
   )
 }

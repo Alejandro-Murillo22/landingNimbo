@@ -154,6 +154,38 @@ Landing oficial de Nimbo, distribución Linux orientada a seguridad informática
 - Los controles nativos muestran el tiempo del archivo completo; búsquedas, reinicio y reproducción se delimitan al segmento. Sin autoplay o avance automático entre funcionalidades. Respetar movimiento reducido y ocultación del documento.
 - Verificar archivos/rutas/hashes, segmentos, reproducción y limpieza, TypeScript y producción. Pruebas de navegador sin interfaz gráfica ni capturas cuando sea posible; no atribuirles revisión visual continua o fluidez garantizada a 60 FPS. Resumen máximo de 150 palabras y detenerse.
 
+## Simplificación del título y herramientas (actualización vigente)
+
+- Retirar la araña, sus skins, animaciones, control del footer y pruebas específicas. Eliminar los motivos regionales del título y sus recursos; conservar idiomas y matices ambientales existentes.
+- El h1 nimbo. queda en blanco sólido, con la misma tipografía, tamaño, posición y proporciones. Retirar únicamente la línea Debian 12 · AMD64 · v1.0.0 y sus estilos; conservar descripción, botones y espacios restantes.
+- Mantener exclusivamente Audit y Net, con sus siete pasos originales, seis asignaciones multimedia y Reportes pendiente. Conservar diseño, navegación, reproductor y segmentos; no eliminar los MP4 originales ni modificar el fondo, la paleta general, la galería o las demás secciones.
+- Verificar TypeScript, producción, traducciones y medios sin capturas ni previsualizaciones. Sin commits ni publicación.
+
+## Navegación flotante y separación vertical (actualización vigente)
+
+- Header fijo al borde superior y alineado con los márgenes existentes, sin fondo, bordes, sombra, blur ni superficies semitransparentes. Conservar logotipo, enlaces y descargas; el menú móvil muestra únicamente enlaces, sin tarjeta. El espacio vacío del header no intercepta controles de la página.
+- Elegir por contraste los tonos claro/oscuro existentes para cada control según la superficie de fondo; transición de color de 180 ms, inmediata con movimiento reducido. Limpiar observers, listeners y RAF, sin estado React por fotograma.
+- Reservar altura de navegación en el layout y en los desplazamientos internos. Hero con mínimo del viewport visible menos la reserva superior; galería y herramientas con mínimo de 100svh, padding vertical compartido y crecimiento natural. Footer con mayor espacio vertical. Sin scroll snapping, líneas divisorias nuevas ni marcos adicionales.
+- Conservar fondo ambiental, fuentes, paleta y componentes internos. Verificar TypeScript, producción, responsive, contraste y navegación sin capturas ni previsualizaciones; sin commits ni publicación.
+
+## Capturas reales, reproductores completos y secciones editoriales (actualización vigente)
+
+- Mantener el proyecto existente. Navbar fijo de ancho completo con fondo exterior opaco, sin tarjeta ni esquinas; GitHub utiliza el símbolo original local. El inicio conserva tamaños, fondo y botones, sin subtítulo ni línea técnica.
+- Copiar sin alterar los 14 PNG seleccionados de Downloads a public/media/screenshots; excluir 09-menu-internet.png. Galería con tres capturas reales, sin diapositiva vacía: portátil frontal CSS, proporciones originales, precarga y avance circular de 4500 ms. Conservar navegación manual, pausa accesible, pausa por interacción/visibilidad y movimiento reducido.
+- Audit/Net: una grabación completa por herramienta, nombre/descripción y reproductor amplio, sin pasos, columnas, indicadores, capas apiladas ni textos inferiores. Medios definitivos sin configurar hasta recibirlos; rutas previstas audit/full.mp4 y net/full.mp4. Controles personalizados: reproducir/pausar y progreso; clic sobre video, posiciones independientes, pausa solo al cambiar herramienta, sin reinicio por render/idioma ni pausa por scroll/animación. Streaming nativo, preload metadata/none, sin blobs ni autoplay.
+- Después: Herramientas integradas con Wireshark, Nmap y Tor Browser, logos originales locales y configuración ampliable; Seguridad y funcionalidades con ocho bloques alternados 30/70, parejas diagonales intercambiables sin cambio de tamaño, doble clic/Enter para ampliar, Escape y retorno de foco. No incluir controles o miniaturas en los bloques editoriales.
+- Conservar fondo ambiental, paleta, fuentes, botones e idiomas. Traducir las nuevas cadenas a los ocho idiomas. Mantener sin alterar los MP4 anteriores, fuera de la configuración activa; no generar sustitutos de recursos pendientes. Registrar procedencias y condiciones de marcas.
+- Verificar TypeScript, producción, imágenes/logos locales, responsive, carrusel, capturas, selectores y reproductor; sin capturas ni previsualizaciones. Servidor 127.0.0.1:5173 activo, sin commits, pushes ni despliegues.
+
+## Corrección de navegación, portátil y transiciones (actualización vigente)
+
+- Navbar con anclas reales: inicio, conoce-nimbo, herramientas y seguridad. Desplazamiento suave y reserva superior para títulos; teclado y móvil funcionales. GitHub usa el SVG original de Octicons local con aviso MIT.
+- Conoce Nimbo es exclusivamente una galería: tres capturas reales dentro de portátiles frontales con marco, cámara, bisagras y base metálica SVG con teclado/panel táctil. Solo flechas discretas, indicadores y nombre; no controles de reproducción ni progreso.
+- Un único intervalo de 4500 ms desde el montaje avanza el carrusel, sin reiniciarse por renderizados/idioma/selección ni detenerse por hover, foco o scroll. Saltar ticks solo con documento oculto. Movimiento reducido elimina la animación, sin impedir el cambio de imagen. Transiciones de 650 ms con translate3d, scale, opacity y cubic-bezier(0.22, 1, 0.36, 1); nodos persistentes y vuelta circular equivalente sin salto visual.
+- Seguridad mantiene dos imágenes montadas y fuentes constantes, con alineación diagonal de píxeles y dos fases de 280/340 ms: separación, cambio de profundidad y asentamiento. Sin cambio de tamaño, desapariciones ni controles adicionales. Conservar ampliación por doble clic/Enter y Escape.
+- Mantener reproductor exclusivamente en Herramientas propias, sin etapas ni capas y sin modificar su lógica de reproducción estable. No tocar herramientas integradas, fuentes, paleta, fondo, título ni botones de descarga.
+- Capturas locales autorizadas para la verificación visual de esta corrección. Ejecutar pruebas reales de interacción, varios ciclos, responsive, consola, TypeScript y producción; informar lo no comprobado. Sin commits, pushes ni despliegues; servidor 5173 activo.
+
 ## Comandos
 
 - Inicio: `npm run dev`.

@@ -1,13 +1,11 @@
 import { locales } from '../config/locales'
+import { landingRows } from './landing.messages'
 
 // Columns: es-CO (source key), en-US, pt-BR, fr-FR, de-DE, it-IT, ja-JP, ko-KR.
 // Keep source copy in the existing editable feature configurations; translate at render time.
-type TranslationRow = readonly [string, string, string, string, string, string, string, string]
+export type TranslationRow = readonly [string, string, string, string, string, string, string, string]
 export const translationRows: readonly TranslationRow[] = [
-  ['Movimiento de la mascota', 'Pet movement', 'Movimento da mascote', 'Mouvement de la mascotte', 'Bewegung des Maskottchens', 'Movimento della mascotte', 'マスコットの動き', '마스코트 움직임'],
-  ['Pausar mascota', 'Pause pet', 'Pausar mascote', 'Mettre la mascotte en pause', 'Maskottchen pausieren', 'Metti in pausa la mascotte', 'マスコットを一時停止', '마스코트 일시 정지'],
-  ['Activar mascota', 'Enable pet', 'Ativar mascote', 'Activer la mascotte', 'Maskottchen aktivieren', 'Attiva la mascotte', 'マスコットを有効化', '마스코트 활성화'],
-  ['Movimiento reducido activado', 'Reduced motion enabled', 'Movimento reduzido ativado', 'Réduction des animations activée', 'Reduzierte Bewegung aktiviert', 'Movimento ridotto attivato', '動きを減らす設定が有効です', '움직임 줄이기 설정이 켜져 있습니다'],
+  ...landingRows,
   ['Documentación', 'Documentation', 'Documentação', 'Documentation', 'Dokumentation', 'Documentazione', 'ドキュメント', '문서'],
   ['Descargar', 'Download', 'Baixar', 'Télécharger', 'Herunterladen', 'Scarica', 'ダウンロード', '다운로드'],
   ['Nimbo, inicio', 'Nimbo, home', 'Nimbo, início', 'Nimbo, accueil', 'Nimbo, Startseite', 'Nimbo, pagina iniziale', 'Nimbo、ホーム', 'Nimbo, 홈'],

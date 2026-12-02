@@ -1,6 +1,6 @@
 import { useEffect, useId, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { headerMessages, navigationUrls } from '../../config/navigation'
+import { headerMessages, navigationUrls, sectionLinks } from '../../config/navigation'
 import { DownloadMenu } from '../DownloadMenu/DownloadMenu'
 import './Header.css'
 
@@ -28,7 +28,7 @@ export function Header() {
       }
     }
 
-    const desktop = window.matchMedia('(min-width: 40rem)')
+    const desktop = window.matchMedia('(min-width: 64rem)')
     function closeOnDesktop(event: MediaQueryListEvent) {
       if (event.matches) setIsMenuOpen(false)
     }
@@ -49,6 +49,7 @@ export function Header() {
         className="site-header__brand"
         href={navigationUrls.home}
         aria-label={t(headerMessages.homeLabel)}
+        onClick={() => setIsMenuOpen(false)}
       >
         {t(headerMessages.brand)}
       </a>
@@ -78,8 +79,10 @@ export function Header() {
           id={navigationId}
           data-open={isMenuOpen}
         >
+          {sectionLinks.map((link) => <a key={link.id} className="site-header__link" href={`#${link.id}`} onClick={() => setIsMenuOpen(false)}>{t(link.label)}</a>)}
           {secondaryLinks.map((key) => (
             <a className="site-header__link" key={key} href={navigationUrls[key]}>
+              {key === 'github' && <span className="site-header__github-mark" aria-hidden="true" />}
               {t(headerMessages[key])}
             </a>
           ))}
