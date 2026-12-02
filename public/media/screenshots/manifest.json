@@ -49,6 +49,20 @@
     "sha256": "419e426e53c21707364a61666bb26b9a9736117b01d1ad2fa6f99a646e9f3aac"
   },
   {
+    "name": "11-gestor-archivos-caso.png",
+    "width": 1280,
+    "height": 720,
+    "bytes": 517933,
+    "sha256": "822cc568ab3717486b49047853cbb763eafe61c5b6edee7837c9ba6203db9028"
+  },
+  {
+    "name": "12-gestor-archivos-evidencia.png",
+    "width": 1280,
+    "height": 720,
+    "bytes": 528383,
+    "sha256": "ce8ad9ec1b55a7b43e79481552684c8a7093703a00d352a4cb5de29c31c654b8"
+  },
+  {
     "name": "manual-01-disco-cifrado.png",
     "width": 792,
     "height": 642,

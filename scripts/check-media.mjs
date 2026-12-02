@@ -30,9 +30,15 @@ for (const asset of assets) {
 }
 
 assert.deepEqual(tools.map(tool => tool.id), ['audit','net'])
-assert.ok(tools.every(tool => tool.media === undefined), 'Full recordings remain unconfigured')
+// Each tool plays its own complete recording (one video per tool, never mixed).
+for (const tool of tools) {
+  assert.equal(tool.media?.mp4, `/media/tools/${tool.id}/full.mp4`, `${tool.id}: full recording configured`)
+  const bytes = fs.readFileSync(path.join(root, tool.media.mp4))
+  assert.ok(bytes.indexOf('moov') >= 0 && bytes.indexOf('moov') < bytes.indexOf('mdat'), `${tool.id}: faststart`)
+}
 const captures=JSON.parse(fs.readFileSync(path.join(root,'media/screenshots/manifest.json'),'utf8'))
-assert.equal(captures.length,14)
+assert.equal(captures.length,16)
+assert.ok(!captures.some(item => item.name === '13-gestor-archivos-personal.png'), 'Home folder capture shows English folder names')
 assert.ok(!captures.some(item => item.name === '09-menu-internet.png'))
 for(const capture of captures){const bytes=fs.readFileSync(path.join(root,'media/screenshots',capture.name));assert.equal(crypto.createHash('sha256').update(bytes).digest('hex'),capture.sha256)}
-console.log('Media: 10 original MP4s unchanged and inactive; 14 genuine PNGs intact; excluded screenshot absent; two full recordings pending.')
+console.log('Media: 10 original MP4s unchanged and inactive; 16 genuine PNGs intact; excluded screenshots absent; Audit and Net full recordings configured.')
