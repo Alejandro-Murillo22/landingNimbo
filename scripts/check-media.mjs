@@ -5,6 +5,7 @@ import crypto from 'node:crypto'
 import './register-typescript.mjs'
 
 const { tools } = await import('../src/components/ToolsExplorer/tools.config.ts')
+const { integratedTools } = await import('../src/components/IntegratedTools/integrated.config.ts')
 const root = process.argv.includes('--production') ? 'dist' : 'public'
 const { assets } = JSON.parse(fs.readFileSync(path.join(root, 'media/tools/manifest.json'), 'utf8'))
 assert.equal(assets.length, 10)
@@ -36,9 +37,12 @@ for (const tool of tools) {
   const bytes = fs.readFileSync(path.join(root, tool.media.mp4))
   assert.ok(bytes.indexOf('moov') >= 0 && bytes.indexOf('moov') < bytes.indexOf('mdat'), `${tool.id}: faststart`)
 }
+// Integrated tools ship in the ISO (ADR-024); each logo must be a local SVG.
+assert.deepEqual(integratedTools.map(tool => tool.id), ['wireshark','nmap','tcpdump','netcat','john','hydra','sqlmap','tor-browser'])
+for (const tool of integratedTools) assert.match(fs.readFileSync(path.join(root, tool.logo), 'utf8'), /<svg[\s>]/, `${tool.id}: local logo`)
 const captures=JSON.parse(fs.readFileSync(path.join(root,'media/screenshots/manifest.json'),'utf8'))
 assert.equal(captures.length,16)
 assert.ok(!captures.some(item => item.name === '13-gestor-archivos-personal.png'), 'Home folder capture shows English folder names')
 assert.ok(!captures.some(item => item.name === '09-menu-internet.png'))
 for(const capture of captures){const bytes=fs.readFileSync(path.join(root,'media/screenshots',capture.name));assert.equal(crypto.createHash('sha256').update(bytes).digest('hex'),capture.sha256)}
-console.log('Media: 10 original MP4s unchanged and inactive; 16 genuine PNGs intact; excluded screenshots absent; Audit and Net full recordings configured.')
+console.log('Media: 10 original MP4s unchanged and inactive; 16 genuine PNGs intact; excluded screenshots absent; Audit and Net full recordings configured; 8 integrated tool logos local.')
