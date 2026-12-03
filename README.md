@@ -59,7 +59,7 @@ El contenido visible es exactamente:
 - `Linux para seguridad informática.`
 - `Descargar ISO`
 - `Explorar`
-- `Debian 12 · AMD64 · v1.0.0`
+- `Debian 12 · AMD64 · v1.1.0`
 
 El título usa Bricolage Grotesque 600 y clamp, con máximo de 180 px. La descripción utiliza la misma fuente en peso 400 y la información técnica JetBrains Mono 400 de 12 px, con opacidad de 72 %. Los colores proceden del tema aprobado.
 
@@ -73,9 +73,9 @@ Los controles tienen foco visible y transiciones discretas de opacidad, desactiv
 
 `src/components/DownloadMenu/DownloadMenu.tsx` exporta DownloadMenu y DownloadMenuProvider. Los activadores reutilizan exactamente las clases visuales del header y del hero. Un contexto coordina ambos y monta un solo panel mediante portal a document.body, sin duplicar contenido, estilos o lógica y sin desplazar la página ni depender del overflow del marco.
 
-`download.config.ts` centraliza versión 1.0.0, arquitectura AMD64, formato ISO, release, destinos y textos con claves para futura internacionalización. El panel contiene:
+`download.config.ts` centraliza versión 1.1.0, arquitectura AMD64, formato ISO, release, destinos y textos con claves para futura internacionalización. El panel contiene:
 
-- Nimbo v1.0.0 e ISO · AMD64, con enlace compacto de descarga.
+- Nimbo v1.1.0 e ISO · AMD64, con enlace compacto de descarga.
 - Windows — VirtualBox / VMware.
 - macOS — Intel / Apple Silicon.
 - Linux — KVM / QEMU / USB.
@@ -92,7 +92,7 @@ Apertura con opacidad, desplazamiento de 6 px y escala 0.98 durante 200 ms; cier
 
 ### URLs consultadas y límites
 
-Se consultó el [release oficial v1.0.0](https://github.com/teamlocknet/nimbo/releases/tag/v1.0.0), cuya página muestra instrucciones de verificación. El listado dinámico de adjuntos y la API del release no fueron accesibles desde la herramienta de consulta. No se pudo confirmar una URL directa de ISO ni una URL específica de los archivos de verificación.
+El destino es la página del [release oficial v1.1.0](https://github.com/teamlocknet/nimbo/releases/tag/v1.1.0) (publicado el 2-dic-2026), que lista la ISO, `SHA256SUMS`, su firma `SHA256SUMS.asc`, `PROCEDENCIA.json` y la clave pública, con las instrucciones de verificación. `v1.0.0` sigue publicado como versión anterior.
 
 Por ello, tanto downloadUrl como verificationUrl apuntan provisionalmente a esa página del release. No se dedujeron nombres de ISO, URLs de archivos, tamaños, firmas ni hashes. Los indicadores directDownloadConfirmed y verificationFilesUrlConfirmed permanecen en false.
 

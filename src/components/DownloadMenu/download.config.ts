@@ -1,7 +1,7 @@
-const releaseUrl = 'https://github.com/teamlocknet/nimbo/releases/tag/v1.0.0'
+const releaseUrl = 'https://github.com/teamlocknet/nimbo/releases/tag/v1.1.0'
 
 export const downloadRelease = {
-  version: '1.0.0',
+  version: '1.1.0',
   architecture: 'AMD64',
   format: 'ISO',
   releaseUrl,
