@@ -42,7 +42,7 @@ for (const { code, ambient } of locales) {
   }
   for (const color of Object.values(ambient)) {
     for (const hex of color.match(/#[\da-f]{6}/gi) ?? []) {
-      assert.ok(['#403739', '#35454B', '#34423B'].includes(hex), `${code}: unapproved ambient ink`)
+      assert.ok(['#101010', '#202020'].includes(hex), `${code}: unapproved ambient ink`)
     }
   }
 }

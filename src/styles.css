@@ -3,7 +3,7 @@
 
 :root {
   color-scheme: dark;
-  background: var(--nimbo-background);
+  background: var(--nimbo-ambient-base);
   color: var(--nimbo-text);
   font-family: var(--nimbo-font-sans);
   font-synthesis: none;
@@ -52,11 +52,13 @@ samp {
 }
 
 .app-shell {
+  position: relative;
+  isolation: isolate;
   width: 100%;
   min-height: 100vh;
   min-height: 100dvh;
-  padding: var(--frame-top-space) var(--frame-gutter) var(--frame-bottom-space);
-  background: var(--nimbo-background);
+  padding: var(--frame-top-space) 0 0;
+  background: var(--nimbo-ambient-base);
 }
 
 .ambient-frame {
@@ -66,8 +68,10 @@ samp {
   min-height: calc(100vh - var(--frame-top-space) - var(--frame-bottom-space));
   min-height: calc(100dvh - var(--frame-top-space) - var(--frame-bottom-space));
   overflow: hidden;
-  border: 1px solid var(--frame-border);
-  border-radius: var(--frame-radius);
+  border: 0;
+  border-radius: 0;
+  /* Keep the existing content inset while the surface spans the viewport. */
+  padding: 1px calc(var(--frame-gutter) + 1px);
   background: var(--nimbo-ambient-base);
 }
 

@@ -1,43 +1,46 @@
 @property --nimbo-ambient-warm {
   syntax: '<color>';
   inherits: true;
-  initial-value: #403739;
+  initial-value: #101010;
 }
 
 @property --nimbo-ambient-mineral {
   syntax: '<color>';
   inherits: true;
-  initial-value: #35454B;
+  initial-value: #202020;
 }
 
 @property --nimbo-ambient-slate {
   syntax: '<color>';
   inherits: true;
-  initial-value: #34423B;
+  initial-value: #101010;
 }
 
 :root {
-  /* Regional overrides reuse the approved inks; surfaces and intensity stay constant. */
-  --nimbo-background: #101012;
-  --nimbo-ambient-base: #1C1E1F;
-  --nimbo-ambient-warm: #403739;
-  --nimbo-ambient-mineral: #35454B;
-  --nimbo-ambient-slate: #34423B;
-  --nimbo-panel: #111516;
-  --nimbo-text: #D1CFC0;
+  /* Neutral ambient inks, solid navigation surfaces and warm primary actions. */
+  --nimbo-background: #0E0E0E;
+  --nimbo-exterior: #1F1F1F;
+  --nimbo-ambient-base: #101010;
+  --nimbo-ambient-warm: #101010;
+  --nimbo-ambient-mid: #202020;
+  --nimbo-ambient-mineral: #202020;
+  --nimbo-ambient-slate: #101010;
+  --nimbo-panel: #1F1F1F;
+  --nimbo-accent: #D1CFC0;
+  --nimbo-text: #D2D5D7;
 
   --nimbo-font-sans: 'Bricolage Grotesque', system-ui, sans-serif;
   --nimbo-font-mono: 'JetBrains Mono', ui-monospace, Consolas, monospace;
 
-  --ambient-gradient-opacity: 0.65;
-  --ambient-grain-opacity: 0.16;
+  --ambient-gradient-opacity: 0.95;
+  --ambient-grain-opacity: 0.048;
   --frame-width: 95%;
   --frame-gutter: max(clamp(0.75rem, 4vw, 1.5rem), calc((100% - var(--frame-width)) / 2));
   --navigation-height: 74px;
   --frame-top-space: var(--navigation-height);
   --frame-bottom-space: 24px;
   --frame-radius: 16px;
-  --frame-border: rgb(255 255 255 / 10%);
+  --frame-border: #D2D5D7;
   --section-space: clamp(4rem, 8svh, 8rem);
   transition: --nimbo-ambient-warm 500ms ease, --nimbo-ambient-mineral 500ms ease,
     --nimbo-ambient-slate 500ms ease;
