@@ -57,7 +57,7 @@ Landing oficial de Nimbo, distribución Linux orientada a seguridad informática
 ## Fase 3 — Hero principal e identidad visual (aprobada)
 
 - Implementar únicamente el hero dentro del marco ambiental existente. Mantener intactos el header, la paleta, las fuentes, los estilos globales y los componentes ambientales aprobados.
-- Contenido exacto: `nimbo.`, `Linux para seguridad informática.`, `Descargar ISO`, `Explorar` y `Debian 12 · AMD64 · v1.0.0`. No agregar más textos visibles.
+- Contenido exacto: `nimbo.`, `Linux para seguridad informática.`, `Descargar ISO`, `Explorar` y `Debian 12 · AMD64 · v1.1.0`. No agregar más textos visibles.
 - Un único h1, Bricolage Grotesque 600 disponible, tamaño con clamp de aproximadamente 150–190 px en escritorio, color sólido aprobado y composición centrada. Información técnica en JetBrains Mono de 11–13 px con opacidad reducida.
 - Hero sin fondo propio, marcos adicionales, alturas rígidas ni 100vh/100dvh. Usar padding amplio y responsive, dejando flujo natural para las secciones futuras.
 - Descargar ISO reutiliza navigationUrls.download. Explorar permanece deshabilitado mientras no exista su destino; el componente admite onExplore para la integración futura, sin inventar secciones ni enlaces.
@@ -70,7 +70,7 @@ Landing oficial de Nimbo, distribución Linux orientada a seguridad informática
 - Incorporar únicamente el desplegable compartido por Descargar y Descargar ISO. Conservar las proporciones, espacios, colores, tipografías, header, hero y fondo aprobados; solo cambiar las conexiones de los dos botones.
 - Usar DownloadMenu y DownloadMenuProvider: un solo panel mediante portal al body, una sola instancia abierta, sin modificar el layout ni ser recortado por el marco ambiental.
 - Superficie local del desplegable `#1A1C1E`, ancho preferido de 304 px que se reduce si lo requiere el viewport, borde blanco al 10 %, radio de 8 px y sombra discreta. No añadir colores al tema global ni nuevos fondos ambientales.
-- Centralizar versión, arquitectura, URLs y textos en download.config.ts. Release oficial: `https://github.com/teamlocknet/nimbo/releases/tag/v1.0.0`. Si no se confirma un archivo ISO o de verificación específico, conservar esa página como destino e informar la limitación.
+- Centralizar versión, arquitectura, URLs y textos en download.config.ts. Release oficial: `https://github.com/teamlocknet/nimbo/releases/tag/v1.1.0`. Si no se confirma un archivo ISO o de verificación específico, conservar esa página como destino e informar la limitación.
 - No inventar nombres de archivos, URLs directas, tamaños, firmas, hashes ni compatibilidad probada. Una sola ISO AMD64; Windows, macOS y Linux son métodos de instalación y ejecución. Apple Silicon requiere emulación x86-64, no una ISO ARM64.
 - Usar SVG monocromáticos locales, incluyendo Tux reconocible. Las ilustraciones vectoriales originales de DownloadIcons.tsx tienen licencia MIT delimitada en icons.LICENSE; no incorporar una biblioteca de iconos.
 - Apertura por opacidad, desplazamiento de 6 px y escala 0.98 durante 200 ms; cierre de 150 ms; chevron gira 180 grados. Desactivar transiciones con prefers-reduced-motion.
@@ -157,7 +157,7 @@ Landing oficial de Nimbo, distribución Linux orientada a seguridad informática
 ## Simplificación del título y herramientas (actualización vigente)
 
 - Retirar la araña, sus skins, animaciones, control del footer y pruebas específicas. Eliminar los motivos regionales del título y sus recursos; conservar idiomas y matices ambientales existentes.
-- El h1 nimbo. queda en blanco sólido, con la misma tipografía, tamaño, posición y proporciones. Retirar únicamente la línea Debian 12 · AMD64 · v1.0.0 y sus estilos; conservar descripción, botones y espacios restantes.
+- El h1 nimbo. queda en blanco sólido, con la misma tipografía, tamaño, posición y proporciones. Retirar únicamente la línea Debian 12 · AMD64 · v1.1.0 y sus estilos; conservar descripción, botones y espacios restantes.
 - Mantener exclusivamente Audit y Net, con sus siete pasos originales, seis asignaciones multimedia y Reportes pendiente. Conservar diseño, navegación, reproductor y segmentos; no eliminar los MP4 originales ni modificar el fondo, la paleta general, la galería o las demás secciones.
 - Verificar TypeScript, producción, traducciones y medios sin capturas ni previsualizaciones. Sin commits ni publicación.
 

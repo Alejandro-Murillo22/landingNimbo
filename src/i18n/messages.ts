@@ -123,7 +123,7 @@ export const invariantMessages = [
   'nimbo.', 'Nimbo', 'GitHub', 'Windows', 'macOS', 'Linux', 'Audit', 'Net', 'APT',
   'NIMBO-AUDIT', 'NIMBO-RED', 'NIMBO-NET', 'Audit + Net', 'ISO', 'AMD64',
   'VirtualBox / VMware', 'Intel / Apple Silicon', 'KVM / QEMU / USB', 'SHA-256 / OpenPGP',
-  'Debian 12 · AMD64 · v1.0.0', '© 2026 LockNet.', 'GNU/Linux · Debian 12.',
+  'Debian 12 · AMD64 · v1.1.0', '© 2026 LockNet.', 'GNU/Linux · Debian 12.',
 ] as const
 
 export const resources = Object.fromEntries(locales.map((locale, column) => [locale.code, {
