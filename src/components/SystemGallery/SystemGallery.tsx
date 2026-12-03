@@ -216,12 +216,10 @@ function GalleryFrame({ item, active, position, total }: { item: GalleryItem; ac
   const [loaded, setLoaded] = useState<{ src: string; ratio: number } | null>(null)
   const [failedSource, setFailedSource] = useState<string | null>(null)
   const ready = !!item.src && loaded?.src === item.src
-  const configuredRatio = item.width && item.height ? item.width / item.height : item.aspectRatio
-  const aspectRatio = configuredRatio ?? loaded?.ratio ?? 16 / 9
 
   return (
     <figure className="system-gallery__slide" data-selected={active} aria-hidden={!active || undefined} inert={!active} role="group" aria-roledescription={t(galleryMessages.slide)} aria-label={t(galleryMessages.position, { title: t(item.title), position, total })}>
-      <LaptopFrame><div className="system-gallery__frame" style={{ aspectRatio }}>
+      <LaptopFrame><div className="system-gallery__frame pc-display">
         {item.src && item.src !== failedSource && (
           <img src={item.src} alt={t(item.alt)} width={item.width} height={item.height} loading="eager" decoding="async" draggable={false} data-ready={ready} aria-hidden={!ready || undefined}
             onLoad={(event) => setLoaded({ src: item.src!, ratio: event.currentTarget.naturalWidth / event.currentTarget.naturalHeight })}
