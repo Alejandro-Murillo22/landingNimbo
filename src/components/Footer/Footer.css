@@ -1,7 +1,8 @@
 .site-footer {
+  width: 100%;
   min-width: 0;
-  padding: var(--section-space) 0 clamp(2rem, 4vw, 4rem);
-  background: var(--nimbo-background);
+  padding: var(--section-space) var(--frame-gutter) calc(clamp(2rem, 4vw, 4rem) + var(--frame-bottom-space));
+  background: var(--nimbo-exterior);
   color: var(--nimbo-text);
   font-family: var(--nimbo-font-sans);
 }
@@ -35,7 +36,7 @@
   margin-top: 12px;
   font-size: 14px;
   line-height: 1.5;
-  color: color-mix(in srgb, var(--nimbo-text) 72%, transparent);
+  color: color-mix(in srgb, var(--nimbo-text) 88%, transparent);
 }
 
 .site-footer__links {
@@ -78,7 +79,7 @@
   padding: 0;
   border: 0;
   background: transparent;
-  color: color-mix(in srgb, var(--nimbo-text) 72%, transparent);
+  color: color-mix(in srgb, var(--nimbo-text) 88%, transparent);
   font-family: inherit;
   font-size: 14px;
   line-height: 1.5;
@@ -99,7 +100,7 @@
   gap: 12px 24px;
   padding-top: 24px;
   border-top: 1px solid var(--frame-border);
-  color: color-mix(in srgb, var(--nimbo-text) 72%, transparent);
+  color: color-mix(in srgb, var(--nimbo-text) 88%, transparent);
   font-size: 14px;
   line-height: 1.5;
 }
@@ -111,7 +112,7 @@
 
 @media (hover: hover) {
   .site-footer__links a:hover {
-    opacity: 0.72;
+    opacity: 0.88;
   }
   .site-footer__language:hover { color: var(--nimbo-text); }
 }

@@ -45,7 +45,7 @@
 }
 
 .hero__action--primary {
-  background: var(--nimbo-text);
+  background: var(--nimbo-accent);
   color: var(--nimbo-background);
 }
 

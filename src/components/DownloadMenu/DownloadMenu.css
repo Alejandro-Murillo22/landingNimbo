@@ -20,7 +20,7 @@
   padding: 14px;
   border: 1px solid var(--frame-border);
   border-radius: 8px;
-  background: #1A1C1E;
+  background: var(--nimbo-panel);
   color: var(--nimbo-text);
   box-shadow: 0 8px 24px rgb(0 0 0 / 18%);
   font-family: var(--nimbo-font-sans);
@@ -79,7 +79,7 @@
   min-height: 34px;
   padding: 6px 10px;
   border-radius: 5px;
-  background: var(--nimbo-text);
+  background: var(--nimbo-accent);
   color: var(--nimbo-background);
   font-size: 14px;
   font-weight: 600;
@@ -130,7 +130,7 @@
   font-family: var(--nimbo-font-mono);
   font-size: 12px;
   line-height: 1.5;
-  opacity: 0.72;
+  opacity: 0.88;
 }
 
 .download-menu__row-chevron {
@@ -181,7 +181,7 @@
 
 @media (hover: hover) {
   .download-menu__platform:hover {
-    background: rgb(255 255 255 / 4%);
+    background: var(--nimbo-exterior);
   }
 
   .download-menu__download:hover,

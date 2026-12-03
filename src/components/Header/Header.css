@@ -13,7 +13,7 @@
   padding-inline: var(--frame-gutter);
   font-family: var(--nimbo-font-sans);
   color: var(--nimbo-text);
-  background: var(--nimbo-background);
+  background: var(--nimbo-exterior);
   border-radius: 0;
   border: 0;
   box-shadow: none;
@@ -95,7 +95,7 @@
   height: 38px;
   padding-inline: 18px;
   border-radius: 6px;
-  background: var(--navigation-ink);
+  background: var(--nimbo-accent);
   color: var(--navigation-on-ink);
   font-size: 0.9375rem;
   font-weight: 600;
@@ -152,7 +152,7 @@
     max-height: calc(100svh - var(--navigation-height) - 12px);
     overflow-y: auto;
     padding: 0.5rem var(--frame-gutter);
-    background: var(--nimbo-background);
+    background: var(--nimbo-exterior);
   }
 
   .site-header__secondary[data-open='true'] {

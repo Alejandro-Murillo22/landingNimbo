@@ -1,7 +1,7 @@
-// Approved ambient inks remain unchanged across the existing regional themes.
-const warm = '#403739'
-const mineral = '#35454B'
-const slate = '#34423B'
+// Regional nuances stay within the neutral black and dark-reflection palette.
+const warm = '#101010'
+const mineral = '#202020'
+const slate = '#101010'
 const mix = (first: string, second: string) => `color-mix(in srgb, ${first} 70%, ${second})`
 
 // Shared registry for language and ambient themes.

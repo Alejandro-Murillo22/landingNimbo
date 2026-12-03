@@ -18,7 +18,7 @@
 .ambient-background__grain {
   background-repeat: repeat;
   background-size: var(--ambient-grain-size) var(--ambient-grain-size);
-  mix-blend-mode: soft-light;
+  mix-blend-mode: normal;
   opacity: var(--ambient-grain-opacity);
 }
 
